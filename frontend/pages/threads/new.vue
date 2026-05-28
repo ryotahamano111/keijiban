@@ -1,15 +1,37 @@
 <template>
   <v-container max-width="600">
     <v-card>
-      <v-card-title class="text-h5 pa-4">スレッド作成</v-card-title>
+      <v-card-title class="text-h5 pa-4">
+        スレッド作成
+      </v-card-title>
       <v-card-text>
-        <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
-        <v-text-field v-model="title" label="タイトル" />
+        <v-alert
+          v-if="error"
+          type="error"
+          class="mb-4"
+        >
+          {{ error }}
+        </v-alert>
+        <v-text-field
+          v-model="title"
+          label="タイトル"
+        />
       </v-card-text>
       <v-card-actions class="px-4 pb-4">
-        <v-btn variant="text" @click="router.push('/')">キャンセル</v-btn>
+        <v-btn
+          variant="text"
+          @click="router.push('/')"
+        >
+          キャンセル
+        </v-btn>
         <v-spacer />
-        <v-btn color="primary" :loading="loading" @click="handleCreate">作成</v-btn>
+        <v-btn
+          color="primary"
+          :loading="loading"
+          @click="handleCreate"
+        >
+          作成
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-container>
