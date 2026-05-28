@@ -1,4 +1,3 @@
-
 /// <reference path="nitro-layouts.d.ts" />
 /// <reference path="app.config.d.ts" />
 /// <reference path="runtime-config.d.ts" />
@@ -32,8 +31,14 @@ declare module 'nitropack' {
     appLayout?: string | false
   }
   interface NitroRuntimeHooks {
-    'dev:ssr-logs': (ctx: { logs: LogObject[], path: string }) => void | Promise<void>
-    'render:html': (htmlContext: NuxtRenderHTMLContext, context: { event: H3Event }) => void | Promise<void>
-    'render:island': (islandResponse: NuxtIslandResponse, context: { event: H3Event, islandContext: NuxtIslandContext }) => void | Promise<void>
+    'dev:ssr-logs': (ctx: { logs: LogObject[]; path: string }) => void | Promise<void>
+    'render:html': (
+      htmlContext: NuxtRenderHTMLContext,
+      context: { event: H3Event }
+    ) => void | Promise<void>
+    'render:island': (
+      islandResponse: NuxtIslandResponse,
+      context: { event: H3Event; islandContext: NuxtIslandContext }
+    ) => void | Promise<void>
   }
 }

@@ -3,12 +3,7 @@ import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescri
 
 export default defineConfigWithVueTs(
   {
-    ignores: [
-      '.nuxt/**',
-      '.output/**',
-      'dist/**',
-      'node_modules/**',
-    ],
+    ignores: ['.nuxt/**', '.output/**', 'dist/**', 'node_modules/**'],
   },
 
   pluginVue.configs['flat/recommended'],

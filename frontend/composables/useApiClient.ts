@@ -26,7 +26,7 @@ export function useApiClient(): AxiosInstance {
         await navigateTo('/login')
       }
       return Promise.reject(error)
-    },
+    }
   )
 
   return client

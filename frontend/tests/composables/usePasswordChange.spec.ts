@@ -46,7 +46,8 @@ describe('usePasswordChange', () => {
   it('submit 成功時は success が true になり editing が false になる', async () => {
     mockApi.patch.mockResolvedValue({})
 
-    const { editing, currentPassword, newPassword, confirmPassword, success, start, submit } = usePasswordChange()
+    const { editing, currentPassword, newPassword, confirmPassword, success, start, submit } =
+      usePasswordChange()
     start()
     currentPassword.value = 'oldPass123'
     newPassword.value = 'newPass456'
@@ -62,7 +63,8 @@ describe('usePasswordChange', () => {
       response: { data: { message: 'Invalid password' } },
     })
 
-    const { currentPassword, newPassword, confirmPassword, error, start, submit } = usePasswordChange()
+    const { currentPassword, newPassword, confirmPassword, error, start, submit } =
+      usePasswordChange()
     start()
     currentPassword.value = 'wrong'
     newPassword.value = 'newPass456'

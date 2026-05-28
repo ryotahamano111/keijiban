@@ -1,7 +1,7 @@
 <template>
   <v-card
     variant="outlined"
-    style="border-color: rgba(0,0,0,0.2)"
+    style="border-color: rgba(0, 0, 0, 0.2)"
   >
     <v-card-text>
       <div
