@@ -9,7 +9,7 @@ export const useRuntimeConfig = () => ({
 
 export const navigateTo = vi.fn()
 
-export const defineNuxtRouteMiddleware = (fn: Function) => fn
+export const defineNuxtRouteMiddleware = ( fn: (...args: unknown[]) => unknown ) => fn
 
 export const useRoute = vi.fn(() => ({
   params: {},

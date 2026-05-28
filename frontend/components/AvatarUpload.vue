@@ -1,8 +1,21 @@
 <template>
   <div>
-    <v-alert v-if="error" type="error" class="mb-3">{{ error }}</v-alert>
+    <v-alert
+      v-if="error"
+      type="error"
+      class="mb-3"
+    >
+      {{ error }}
+    </v-alert>
     <div>
-      <v-btn variant="outlined" size="small" prepend-icon="mdi-camera" @click="fileInput?.click()">画像を変更</v-btn>
+      <v-btn
+        variant="outlined"
+        size="small"
+        prepend-icon="mdi-camera"
+        @click="fileInput?.click()"
+      >
+        画像を変更
+      </v-btn>
       <v-btn
         v-if="profileStore.profile?.avatarUrl"
         color="error"
@@ -21,9 +34,12 @@
       accept="image/jpeg,image/png,image/gif"
       style="display: none"
       @change="onFileSelect"
-    />
+    >
 
-    <v-dialog v-model="cropDialog" max-width="500">
+    <v-dialog
+      v-model="cropDialog"
+      max-width="500"
+    >
       <v-card>
         <v-card-title>画像をトリミング</v-card-title>
         <v-card-text>
@@ -36,9 +52,19 @@
           />
         </v-card-text>
         <v-card-actions>
-          <v-btn variant="text" @click="cancelCrop">キャンセル</v-btn>
+          <v-btn
+            variant="text"
+            @click="cancelCrop"
+          >
+            キャンセル
+          </v-btn>
           <v-spacer />
-          <v-btn color="primary" @click="confirmCrop">確定</v-btn>
+          <v-btn
+            color="primary"
+            @click="confirmCrop"
+          >
+            確定
+          </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

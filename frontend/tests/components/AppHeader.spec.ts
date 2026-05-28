@@ -16,9 +16,9 @@ vi.mock('~/composables/useApiClient', () => ({ useApiClient: () => mockApi }))
 const VAppBar = { template: '<header><slot /><slot name="append" /></header>' }
 const VToolbarTitle = { template: '<div><slot /></div>' }
 const VBtn = defineComponent({
+  inheritAttrs: false,
   props: ['to', 'variant', 'size'],
   emits: ['click'],
-  inheritAttrs: false,
   template: '<button class="v-btn" v-bind="$attrs" @click="$emit(\'click\')"><slot /></button>',
 })
 const VAvatar = { template: '<div class="v-avatar"><slot /></div>' }
