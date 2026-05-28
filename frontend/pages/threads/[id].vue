@@ -46,8 +46,7 @@ const router = useRouter()
 const threadsStore = useThreadsStore()
 const authStore = useAuthStore()
 
-const { pending } = await useAsyncData(
-  `thread-${route.params.id}`,
-  () => threadsStore.fetchThread(Number(route.params.id)),
+const { pending } = await useAsyncData(`thread-${route.params.id}`, () =>
+  threadsStore.fetchThread(Number(route.params.id))
 )
 </script>

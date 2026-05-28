@@ -1,6 +1,4 @@
-export interface NuxtCustomSchema {
-
-}
+export interface NuxtCustomSchema {}
 export type CustomAppConfig = Exclude<NuxtCustomSchema['appConfig'], undefined>
 type _CustomAppConfig = CustomAppConfig
 

@@ -1,4 +1,3 @@
-
 declare module 'nuxt/app/defaults' {
   type DefaultAsyncDataErrorValue = null
   type DefaultAsyncDataValue = null

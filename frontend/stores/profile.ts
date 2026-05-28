@@ -19,7 +19,9 @@ export const useProfileStore = defineStore('profile', () => {
       const [profileRes, threadsRes, postsRes] = await Promise.all([
         client.get<UserProfile>(`/api/users/${userId}`),
         client.get<Thread[]>(`/api/users/${userId}/threads`),
-        client.get<(Post & { thread: { id: number; title: string } })[]>(`/api/users/${userId}/posts`),
+        client.get<(Post & { thread: { id: number; title: string } })[]>(
+          `/api/users/${userId}/posts`
+        ),
       ])
       profile.value = profileRes.data
       userThreads.value = threadsRes.data
@@ -71,5 +73,16 @@ export const useProfileStore = defineStore('profile', () => {
     if (profile.value) profile.value.isActive = isActive
   }
 
-  return { profile, userThreads, userPosts, loading, fetchProfile, updateProfile, changePassword, uploadAvatar, deleteAvatar, toggleActive }
+  return {
+    profile,
+    userThreads,
+    userPosts,
+    loading,
+    fetchProfile,
+    updateProfile,
+    changePassword,
+    uploadAvatar,
+    deleteAvatar,
+    toggleActive,
+  }
 })

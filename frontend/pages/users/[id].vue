@@ -20,7 +20,9 @@
                 <span
                   v-else
                   :class="mobile ? 'text-h5' : 'text-h4'"
-                >{{ profileStore.profile.name[0] }}</span>
+                >{{
+                  profileStore.profile.name[0]
+                }}</span>
               </v-avatar>
             </v-col>
             <v-col>
@@ -128,9 +130,13 @@
             </template>
             <template v-else>
               <div class="mb-2">
-                <span class="text-caption text-grey">名前</span><div>{{ profileStore.profile.name }}</div>
+                <span class="text-caption text-grey">名前</span>
+                <div>{{ profileStore.profile.name }}</div>
               </div>
-              <div><span class="text-caption text-grey">メールアドレス</span><div>{{ profileStore.profile.email }}</div></div>
+              <div>
+                <span class="text-caption text-grey">メールアドレス</span>
+                <div>{{ profileStore.profile.email }}</div>
+              </div>
             </template>
           </v-card-text>
           <v-card-actions class="px-4 pb-4">
@@ -300,9 +306,7 @@ const { avatarUrl } = useAvatarUrl()
 const tab = ref('threads')
 const userId = computed(() => Number(route.params.id))
 const isOwnProfile = computed(() => authStore.user?.id === userId.value)
-const isAdminViewingOther = computed(
-  () => authStore.user?.role === 'ADMIN' && !isOwnProfile.value,
-)
+const isAdminViewingOther = computed(() => authStore.user?.role === 'ADMIN' && !isOwnProfile.value)
 
 const deactivateDialog = ref(false)
 const toggleLoading = ref(false)
@@ -345,9 +349,8 @@ const {
   submit: handleChangePassword,
 } = usePasswordChange()
 
-const { pending, refresh } = await useAsyncData(
-  `profile-${userId.value}`,
-  () => profileStore.fetchProfile(userId.value),
+const { pending, refresh } = await useAsyncData(`profile-${userId.value}`, () =>
+  profileStore.fetchProfile(userId.value)
 )
 
 if (profileStore.profile?.role === 'ADMIN' && authStore.user?.role !== 'ADMIN') {

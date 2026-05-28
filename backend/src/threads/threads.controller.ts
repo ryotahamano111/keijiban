@@ -11,27 +11,27 @@ import {
   ParseIntPipe,
   HttpCode,
   HttpStatus,
-} from '@nestjs/common';
-import { ThreadsService } from './threads.service';
-import { CreateThreadDto } from './dto/create-thread.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { Role } from '@prisma/client';
+} from "@nestjs/common";
+import { ThreadsService } from "./threads.service";
+import { CreateThreadDto } from "./dto/create-thread.dto";
+import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { Role } from "@prisma/client";
 
 interface AuthRequest {
   user: { userId: number; role: Role };
 }
 
-@Controller('threads')
+@Controller("threads")
 export class ThreadsController {
   constructor(private readonly threadsService: ThreadsService) {}
 
   @Get()
-  findMany(@Query('q') q?: string) {
+  findMany(@Query("q") q?: string) {
     return this.threadsService.findMany(q);
   }
 
-  @Get(':id')
-  findById(@Param('id', ParseIntPipe) id: number) {
+  @Get(":id")
+  findById(@Param("id", ParseIntPipe) id: number) {
     return this.threadsService.findById(id);
   }
 
@@ -41,10 +41,10 @@ export class ThreadsController {
     return this.threadsService.create(req.user.userId, dto);
   }
 
-  @Delete(':id')
+  @Delete(":id")
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(@Param('id', ParseIntPipe) id: number, @Req() req: AuthRequest) {
+  delete(@Param("id", ParseIntPipe) id: number, @Req() req: AuthRequest) {
     return this.threadsService.delete(id, req.user.userId, req.user.role);
   }
 }

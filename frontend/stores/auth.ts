@@ -16,13 +16,20 @@ export const useAuthStore = defineStore(
     }
 
     async function login(email: string, password: string) {
-      const { data } = await createClient().post<AuthResponse>('/api/auth/login', { email, password })
+      const { data } = await createClient().post<AuthResponse>('/api/auth/login', {
+        email,
+        password,
+      })
       token.value = data.token
       user.value = data.user
     }
 
     async function register(name: string, email: string, password: string) {
-      const { data } = await createClient().post<AuthResponse>('/api/auth/register', { name, email, password })
+      const { data } = await createClient().post<AuthResponse>('/api/auth/register', {
+        name,
+        email,
+        password,
+      })
       token.value = data.token
       user.value = data.user
     }
@@ -51,5 +58,5 @@ export const useAuthStore = defineStore(
     persist: {
       paths: ['token', 'user'],
     },
-  },
+  }
 )

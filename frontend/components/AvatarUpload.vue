@@ -132,7 +132,7 @@ async function confirmCrop() {
       }
     },
     'image/jpeg',
-    0.9,
+    0.9
   )
 }
 
