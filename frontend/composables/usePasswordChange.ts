@@ -56,8 +56,16 @@ export function usePasswordChange() {
   }
 
   return {
-    editing, currentPassword, newPassword, confirmPassword,
-    loading, error, success,
-    start, cancel, reset, submit,
+    editing,
+    currentPassword,
+    newPassword,
+    confirmPassword,
+    loading,
+    error,
+    success,
+    start,
+    cancel,
+    reset,
+    submit,
   }
 }

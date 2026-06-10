@@ -3,10 +3,10 @@ import {
   NotFoundException,
   ForbiddenException,
   Logger,
-} from '@nestjs/common';
-import { Role } from '@prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateThreadDto } from './dto/create-thread.dto';
+} from "@nestjs/common";
+import { Role } from "@prisma/client";
+import { PrismaService } from "../prisma/prisma.service";
+import { CreateThreadDto } from "./dto/create-thread.dto";
 
 @Injectable()
 export class ThreadsService {
@@ -17,7 +17,7 @@ export class ThreadsService {
   findMany(q?: string) {
     return this.prisma.thread.findMany({
       where: q ? { title: { contains: q } } : undefined,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       include: {
         author: { select: { id: true, name: true } },
         _count: { select: { posts: true } },
@@ -31,14 +31,14 @@ export class ThreadsService {
       include: {
         author: { select: { id: true, name: true } },
         posts: {
-          orderBy: { createdAt: 'asc' },
+          orderBy: { createdAt: "asc" },
           include: {
             author: { select: { id: true, name: true, avatarUrl: true } },
           },
         },
       },
     });
-    if (!thread) throw new NotFoundException('Thread not found');
+    if (!thread) throw new NotFoundException("Thread not found");
     return thread;
   }
 
@@ -47,13 +47,15 @@ export class ThreadsService {
       data: { title: dto.title, authorId: userId },
       include: { author: { select: { id: true, name: true } } },
     });
-    this.logger.log(`Thread created: id=${thread.id} title="${dto.title}" userId=${userId}`);
+    this.logger.log(
+      `Thread created: id=${thread.id} title="${dto.title}" userId=${userId}`,
+    );
     return thread;
   }
 
   async delete(id: number, userId: number, userRole: Role) {
     const thread = await this.prisma.thread.findUnique({ where: { id } });
-    if (!thread) throw new NotFoundException('Thread not found');
+    if (!thread) throw new NotFoundException("Thread not found");
     if (thread.authorId !== userId && userRole !== Role.ADMIN) {
       throw new ForbiddenException();
     }

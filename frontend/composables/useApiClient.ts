@@ -7,8 +7,12 @@ export function useApiClient(): AxiosInstance {
   const config = useRuntimeConfig()
   const authStore = useAuthStore()
 
+  const baseURL = import.meta.server
+    ? (config.apiBaseSSR as string)
+    : (config.public.apiBase as string)
+
   const client = axios.create({
-    baseURL: config.public.apiBase as string,
+    baseURL,
   })
 
   client.interceptors.request.use((cfg) => {
@@ -26,7 +30,7 @@ export function useApiClient(): AxiosInstance {
         await navigateTo('/login')
       }
       return Promise.reject(error)
-    },
+    }
   )
 
   return client

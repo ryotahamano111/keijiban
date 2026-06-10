@@ -1,21 +1,56 @@
 <template>
   <v-container>
-    <v-row class="mb-4" align="center">
-      <v-col cols="12" sm>
-        <SearchField v-model="searchQuery" @search="search" @clear="clearSearch" />
+    <v-row
+      class="mb-4"
+      align="center"
+    >
+      <v-col
+        cols="12"
+        sm
+      >
+        <SearchField
+          v-model="searchQuery"
+          @search="search"
+          @clear="clearSearch"
+        />
       </v-col>
-      <v-col cols="12" sm="auto">
-        <v-btn color="primary" to="/threads/new" prepend-icon="mdi-plus" :block="mobile">スレッド作成</v-btn>
+      <v-col
+        cols="12"
+        sm="auto"
+      >
+        <v-btn
+          color="primary"
+          to="/threads/new"
+          prepend-icon="mdi-plus"
+          :block="mobile"
+        >
+          スレッド作成
+        </v-btn>
       </v-col>
     </v-row>
 
-    <v-progress-linear v-if="pending" indeterminate />
+    <v-progress-linear
+      v-if="pending"
+      indeterminate
+    />
     <v-row v-else>
-      <v-col v-for="thread in threadsStore.threads" :key="thread.id" cols="12">
-        <ThreadCard :thread="thread" @deleted="refresh()" />
+      <v-col
+        v-for="thread in threadsStore.threads"
+        :key="thread.id"
+        cols="12"
+      >
+        <ThreadCard
+          :thread="thread"
+          @deleted="refresh()"
+        />
       </v-col>
-      <v-col v-if="threadsStore.threads.length === 0" cols="12">
-        <v-alert type="info">スレッドがありません</v-alert>
+      <v-col
+        v-if="threadsStore.threads.length === 0"
+        cols="12"
+      >
+        <v-alert type="info">
+          スレッドがありません
+        </v-alert>
       </v-col>
     </v-row>
   </v-container>

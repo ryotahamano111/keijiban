@@ -1,14 +1,28 @@
 <template>
   <v-container>
-    <v-progress-linear v-if="pending" indeterminate />
+    <v-progress-linear
+      v-if="pending"
+      indeterminate
+    />
     <template v-else-if="profileStore.profile">
       <v-card class="mb-6">
         <v-card-text>
           <v-row align="center">
             <v-col cols="auto">
-              <v-avatar :size="mobile ? 56 : 80" color="primary">
-                <v-img v-if="profileStore.profile.avatarUrl" :src="avatarUrl(profileStore.profile.avatarUrl)" />
-                <span v-else :class="mobile ? 'text-h5' : 'text-h4'">{{ profileStore.profile.name[0] }}</span>
+              <v-avatar
+                :size="mobile ? 56 : 80"
+                color="primary"
+              >
+                <v-img
+                  v-if="profileStore.profile.avatarUrl"
+                  :src="avatarUrl(profileStore.profile.avatarUrl)"
+                />
+                <span
+                  v-else
+                  :class="mobile ? 'text-h5' : 'text-h4'"
+                >{{
+                  profileStore.profile.name[0]
+                }}</span>
               </v-avatar>
             </v-col>
             <v-col>
@@ -19,14 +33,26 @@
                   :color="profileStore.profile.role === 'ADMIN' ? 'error' : 'primary'"
                   size="small"
                   label
-                >{{ profileStore.profile.role === 'ADMIN' ? '管理者' : '一般ユーザー' }}</v-chip>
+                >
+                  {{ profileStore.profile.role === 'ADMIN' ? '管理者' : '一般ユーザー' }}
+                </v-chip>
               </div>
-              <div class="text-body-2 text-grey">{{ profileStore.profile.email }}</div>
-              <div class="text-caption text-grey">登録日: {{ formatDate(profileStore.profile.createdAt) }}</div>
-              <div v-if="isOwnProfile" class="mt-3">
+              <div class="text-body-2 text-grey">
+                {{ profileStore.profile.email }}
+              </div>
+              <div class="text-caption text-grey">
+                登録日: {{ formatDate(profileStore.profile.createdAt) }}
+              </div>
+              <div
+                v-if="isOwnProfile"
+                class="mt-3"
+              >
                 <AvatarUpload />
               </div>
-              <div v-if="isAdminViewingOther" class="mt-3">
+              <div
+                v-if="isAdminViewingOther"
+                class="mt-3"
+              >
                 <v-btn
                   :color="profileStore.profile.isActive ? 'error' : 'success'"
                   variant="outlined"
@@ -40,7 +66,10 @@
         </v-card-text>
       </v-card>
 
-      <v-dialog v-model="deactivateDialog" max-width="400">
+      <v-dialog
+        v-model="deactivateDialog"
+        max-width="400"
+      >
         <v-card>
           <v-card-title>確認</v-card-title>
           <v-card-text>
@@ -52,8 +81,19 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer />
-            <v-btn variant="text" @click="deactivateDialog = false">キャンセル</v-btn>
-            <v-btn :color="profileStore.profile.isActive ? 'error' : 'success'" :loading="toggleLoading" @click="handleToggleActive">OK</v-btn>
+            <v-btn
+              variant="text"
+              @click="deactivateDialog = false"
+            >
+              キャンセル
+            </v-btn>
+            <v-btn
+              :color="profileStore.profile.isActive ? 'error' : 'success'"
+              :loading="toggleLoading"
+              @click="handleToggleActive"
+            >
+              OK
+            </v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>
@@ -62,51 +102,149 @@
         <v-card class="mb-4">
           <v-card-title>プロフィール</v-card-title>
           <v-card-text>
-            <v-alert v-if="profileError" type="error" class="mb-3">{{ profileError }}</v-alert>
-            <v-alert v-if="profileSuccess" type="success" class="mb-3">更新しました</v-alert>
+            <v-alert
+              v-if="profileError"
+              type="error"
+              class="mb-3"
+            >
+              {{ profileError }}
+            </v-alert>
+            <v-alert
+              v-if="profileSuccess"
+              type="success"
+              class="mb-3"
+            >
+              更新しました
+            </v-alert>
             <template v-if="editingProfile">
-              <v-text-field v-model="editName" label="名前" class="mb-2" />
-              <v-text-field v-model="editEmail" label="メールアドレス" type="email" />
+              <v-text-field
+                v-model="editName"
+                label="名前"
+                class="mb-2"
+              />
+              <v-text-field
+                v-model="editEmail"
+                label="メールアドレス"
+                type="email"
+              />
             </template>
             <template v-else>
-              <div class="mb-2"><span class="text-caption text-grey">名前</span><div>{{ profileStore.profile.name }}</div></div>
-              <div><span class="text-caption text-grey">メールアドレス</span><div>{{ profileStore.profile.email }}</div></div>
+              <div class="mb-2">
+                <span class="text-caption text-grey">名前</span>
+                <div>{{ profileStore.profile.name }}</div>
+              </div>
+              <div>
+                <span class="text-caption text-grey">メールアドレス</span>
+                <div>{{ profileStore.profile.email }}</div>
+              </div>
             </template>
           </v-card-text>
           <v-card-actions class="px-4 pb-4">
             <template v-if="editingProfile">
-              <v-btn color="primary" :loading="profileLoading" @click="handleUpdateProfile">保存</v-btn>
-              <v-btn variant="text" @click="cancelEditProfile">キャンセル</v-btn>
+              <v-btn
+                color="primary"
+                :loading="profileLoading"
+                @click="handleUpdateProfile"
+              >
+                保存
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="cancelEditProfile"
+              >
+                キャンセル
+              </v-btn>
             </template>
-            <v-btn v-else variant="outlined" @click="startEditProfile">変更</v-btn>
+            <v-btn
+              v-else
+              variant="outlined"
+              @click="startEditProfile"
+            >
+              変更
+            </v-btn>
           </v-card-actions>
         </v-card>
 
         <v-card class="mb-4">
           <v-card-title>パスワード</v-card-title>
           <v-card-text>
-            <v-alert v-if="passwordError" type="error" class="mb-3">{{ passwordError }}</v-alert>
-            <v-alert v-if="passwordSuccess" type="success" class="mb-3">パスワードを変更しました</v-alert>
+            <v-alert
+              v-if="passwordError"
+              type="error"
+              class="mb-3"
+            >
+              {{ passwordError }}
+            </v-alert>
+            <v-alert
+              v-if="passwordSuccess"
+              type="success"
+              class="mb-3"
+            >
+              パスワードを変更しました
+            </v-alert>
             <template v-if="editingPassword">
-              <v-text-field v-model="currentPassword" label="現在のパスワード" type="password" class="mb-2" />
-              <v-text-field v-model="newPassword" label="新しいパスワード" type="password" class="mb-2" />
-              <v-text-field v-model="confirmPassword" label="新しいパスワード（確認）" type="password" />
+              <v-text-field
+                v-model="currentPassword"
+                label="現在のパスワード"
+                type="password"
+                class="mb-2"
+              />
+              <v-text-field
+                v-model="newPassword"
+                label="新しいパスワード"
+                type="password"
+                class="mb-2"
+              />
+              <v-text-field
+                v-model="confirmPassword"
+                label="新しいパスワード（確認）"
+                type="password"
+              />
             </template>
-            <div v-else class="text-body-2 text-grey">••••••••</div>
+            <div
+              v-else
+              class="text-body-2 text-grey"
+            >
+              ••••••••
+            </div>
           </v-card-text>
           <v-card-actions class="px-4 pb-4">
             <template v-if="editingPassword">
-              <v-btn color="primary" :loading="passwordLoading" @click="handleChangePassword">保存</v-btn>
-              <v-btn variant="text" @click="cancelEditPassword">キャンセル</v-btn>
+              <v-btn
+                color="primary"
+                :loading="passwordLoading"
+                @click="handleChangePassword"
+              >
+                保存
+              </v-btn>
+              <v-btn
+                variant="text"
+                @click="cancelEditPassword"
+              >
+                キャンセル
+              </v-btn>
             </template>
-            <v-btn v-else variant="outlined" @click="startEditPassword">変更</v-btn>
+            <v-btn
+              v-else
+              variant="outlined"
+              @click="startEditPassword"
+            >
+              変更
+            </v-btn>
           </v-card-actions>
         </v-card>
       </template>
 
-      <v-tabs v-model="tab" class="mb-4">
-        <v-tab value="threads">スレッド</v-tab>
-        <v-tab value="posts">投稿</v-tab>
+      <v-tabs
+        v-model="tab"
+        class="mb-4"
+      >
+        <v-tab value="threads">
+          スレッド
+        </v-tab>
+        <v-tab value="posts">
+          投稿
+        </v-tab>
       </v-tabs>
 
       <v-window v-model="tab">
@@ -118,19 +256,35 @@
             class="mb-3"
             @deleted="refresh()"
           />
-          <v-alert v-if="profileStore.userThreads.length === 0" type="info">スレッドがありません</v-alert>
+          <v-alert
+            v-if="profileStore.userThreads.length === 0"
+            type="info"
+          >
+            スレッドがありません
+          </v-alert>
         </v-window-item>
         <v-window-item value="posts">
-          <v-card v-for="post in profileStore.userPosts" :key="post.id" class="mb-3">
+          <v-card
+            v-for="post in profileStore.userPosts"
+            :key="post.id"
+            class="mb-3"
+          >
             <v-card-text>
               <div>{{ post.body }}</div>
               <div class="text-caption text-grey mt-1">
-                <NuxtLink :to="`/threads/${post.thread.id}`">スレッドへ</NuxtLink>
+                <NuxtLink :to="`/threads/${post.thread.id}`">
+                  スレッドへ
+                </NuxtLink>
                 · {{ formatDate(post.createdAt) }}
               </div>
             </v-card-text>
           </v-card>
-          <v-alert v-if="profileStore.userPosts.length === 0" type="info">投稿がありません</v-alert>
+          <v-alert
+            v-if="profileStore.userPosts.length === 0"
+            type="info"
+          >
+            投稿がありません
+          </v-alert>
         </v-window-item>
       </v-window>
     </template>
@@ -152,9 +306,7 @@ const { avatarUrl } = useAvatarUrl()
 const tab = ref('threads')
 const userId = computed(() => Number(route.params.id))
 const isOwnProfile = computed(() => authStore.user?.id === userId.value)
-const isAdminViewingOther = computed(
-  () => authStore.user?.role === 'ADMIN' && !isOwnProfile.value,
-)
+const isAdminViewingOther = computed(() => authStore.user?.role === 'ADMIN' && !isOwnProfile.value)
 
 const deactivateDialog = ref(false)
 const toggleLoading = ref(false)
@@ -197,9 +349,8 @@ const {
   submit: handleChangePassword,
 } = usePasswordChange()
 
-const { pending, refresh } = await useAsyncData(
-  `profile-${userId.value}`,
-  () => profileStore.fetchProfile(userId.value),
+const { pending, refresh } = await useAsyncData(`profile-${userId.value}`, () =>
+  profileStore.fetchProfile(userId.value)
 )
 
 if (profileStore.profile?.role === 'ADMIN' && authStore.user?.role !== 'ADMIN') {

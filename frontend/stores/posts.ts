@@ -45,7 +45,9 @@ export const usePostsStore = defineStore('posts', () => {
       await client.delete(`/api/posts/${postId}`)
       const threadsStore = useThreadsStore()
       if (threadsStore.currentThread?.posts) {
-        threadsStore.currentThread.posts = threadsStore.currentThread.posts.filter((p) => p.id !== postId)
+        threadsStore.currentThread.posts = threadsStore.currentThread.posts.filter(
+          (p) => p.id !== postId
+        )
       }
     } finally {
       loading.value = false

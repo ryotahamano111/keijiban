@@ -17,13 +17,27 @@
     </v-card-subtitle>
   </v-card>
 
-  <v-dialog v-model="confirmDialog" max-width="400" @click:outside="confirmDialog = false">
+  <v-dialog
+    v-model="confirmDialog"
+    max-width="400"
+    @click:outside="confirmDialog = false"
+  >
     <v-card>
       <v-card-title>スレッドの削除</v-card-title>
       <v-card-text>このスレッドを削除しますか？</v-card-text>
       <v-card-actions class="justify-end">
-        <v-btn variant="text" @click="confirmDialog = false">キャンセル</v-btn>
-        <v-btn color="error" @click="handleDelete">OK</v-btn>
+        <v-btn
+          variant="text"
+          @click="confirmDialog = false"
+        >
+          キャンセル
+        </v-btn>
+        <v-btn
+          color="error"
+          @click="handleDelete"
+        >
+          OK
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
