@@ -8,7 +8,7 @@ export default defineNuxtConfig({
     transpile: ['vuetify'],
   },
   runtimeConfig: {
-    apiBaseSSR: process.env.API_BASE_URL || 'http://localhost:3000',
+    apiBaseSSR: 'http://localhost:3000',
     public: {
       apiBase: '',
     },
