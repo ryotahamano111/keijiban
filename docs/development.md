@@ -6,11 +6,14 @@
 
 | ツール | 推奨バージョン | 確認コマンド |
 |---|---|---|
-| Node.js | 20.x LTS | `node -v` |
-| npm | 10.x | `npm -v` |
+| Node.js | 20.19.0（`.tool-versions` で固定） | `node -v` |
+| asdf または nodenv | 最新 | `asdf version` |
+| npm | 10.x 以上 | `npm -v` |
 | MySQL | 8.x | `mysql --version` |
 | Docker | 24.x 以上 | `docker -v` |
 | Docker Compose | v2.x | `docker compose version` |
+
+プロジェクトルートの `.tool-versions` に `nodejs 20.19.0` が記載されており、asdf を使用している場合は自動的にバージョンが切り替わる。
 
 ---
 
@@ -365,6 +368,14 @@ docker compose up -d --build
 docker compose exec backend npx prisma migrate deploy
 ```
 
+### 環境変数（Docker）
+
+| サービス | 変数名 | 値 | 用途 |
+|---|---|---|---|
+| frontend | `NUXT_API_BASE_SSR` | `http://backend:3000` | SSR 時のバックエンド API URL（Nuxt ランタイム設定上書き） |
+
+> `NUXT_API_BASE_SSR` は `runtimeConfig.apiBaseSSR` を起動時に上書きする。ブラウザ側（クライアント）は同一オリジン経由（`/api/*` → nginx → backend）でアクセスするため空文字がデフォルト。
+
 ---
 
 ## 8. よくある問題と対処
@@ -436,3 +447,18 @@ docker compose exec backend npx prisma migrate deploy
 ```bash
 docker compose restart backend
 ```
+
+### アバター画像が再ビルド後に消える
+
+`uploads_data` ボリュームが正しくマウントされているか確認する。
+
+```bash
+docker volume ls | grep uploads
+docker inspect keijiban-backend-1 | grep -A5 Mounts
+```
+
+`docker compose down -v` を実行するとボリュームごと削除されるため注意。通常の再ビルドは `docker compose up -d --build` を使用すること。
+
+### `describe` が見つからない（TypeScript エラー）
+
+`backend/tsconfig.json` に `"types": ["jest", "node"]` が設定されているか確認する。IDE の TypeScript サーバーを再起動（`Cmd+Shift+P` → `TypeScript: Restart TS Server`）すると解消されることがある。
