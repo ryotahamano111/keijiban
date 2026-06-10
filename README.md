@@ -88,7 +88,7 @@ keijiban_fixed/
 
 ### 前提条件
 
-- Node.js 20.x
+- Node.js 20.x（[asdf](https://asdf-vm.com/) / nodenv 推奨。`.tool-versions` で 20.19.0 を指定済み）
 - MySQL 8.x（ローカル開発時）
 - Docker / Docker Compose（本番デプロイ時）
 
@@ -118,7 +118,12 @@ make dev-frontend  # http://localhost:3001
 ### Nuxt server API の確認
 
 ```bash
+# 開発時（Nuxt 直接）
 curl http://localhost:3001/api/health
+# => {"status":"ok","timestamp":"2026-xx-xxTxx:xx:xx.xxxZ"}
+
+# Docker 経由（nginx が /api/health を Nuxt へルーティング）
+curl http://localhost/api/health
 # => {"status":"ok","timestamp":"2026-xx-xxTxx:xx:xx.xxxZ"}
 ```
 
@@ -146,8 +151,12 @@ make seed
 ## Docker デプロイ
 
 nginx（ポート 80）がリバースプロキシとして機能し、
+`/api/health` → Nuxt SSR サーバー（frontend:3001、Nuxt server API）、
 `/api/`・`/uploads/` → NestJS（backend:3000）、
 `/` → Nuxt SSR サーバー（frontend:3001）に振り分ける。
+
+アバター画像は Docker ボリューム（`uploads_data`）で永続化されるため、
+コンテナ再起動・再ビルド後もアップロード済み画像が保持される。
 
 ```bash
 # .env.production を用意してから実行

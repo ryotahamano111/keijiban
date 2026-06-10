@@ -19,6 +19,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads/avatars
     restart: unless-stopped
 
   frontend:
@@ -26,7 +28,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     environment:
-      - API_BASE_URL=http://backend:3000
+      - NUXT_API_BASE_SSR=http://backend:3000
     depends_on:
       - backend
     restart: unless-stopped
@@ -51,3 +53,4 @@ services:
 
 volumes:
   db_data:
+  uploads_data:

@@ -2,3 +2,7 @@ node_modules
 dist
 .env
 .env.production
+
+# Nuxt auto-generated
+.nuxt
+.output
